@@ -41,6 +41,8 @@ Commit `bun.lock` with dependency changes. Build commands above are for local de
 
 ## Android app
 
+**[How to install on Android](docs/android-install.md)** — download and install the test APK on Android 7.0 or newer.
+
 The Android version bundles the complete app and reading texts for offline use; it does not require the published website after installation. To build it yourself, install Node.js 22 or newer, JDK 21 and Android SDK 36, and set `ANDROID_HOME` or `ANDROID_SDK_ROOT`. Android Studio can install the SDK and open the native project.
 
 ```sh
