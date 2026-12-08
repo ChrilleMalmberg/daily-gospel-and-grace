@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PrayersRouteImport } from './routes/prayers'
+import { Route as QuotesRouteImport } from './routes/quotes'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as BibleIndexRouteImport } from './routes/bible.index'
+import { Route as BibleBookChapterRouteImport } from './routes/bible.$book.$chapter'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrayersRoute = PrayersRouteImport.update({
+  id: '/prayers',
+  path: '/prayers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuotesRoute = QuotesRouteImport.update({
+  id: '/quotes',
+  path: '/quotes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BibleIndexRoute = BibleIndexRouteImport.update({
+  id: '/bible/',
+  path: '/bible/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BibleBookChapterRoute = BibleBookChapterRouteImport.update({
+  id: '/bible/$book/$chapter',
+  path: '/bible/$book/$chapter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/prayers': typeof PrayersRoute
+  '/quotes': typeof QuotesRoute
+  '/search': typeof SearchRoute
+  '/bible/': typeof BibleIndexRoute
+  '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/prayers': typeof PrayersRoute
+  '/quotes': typeof QuotesRoute
+  '/search': typeof SearchRoute
+  '/bible': typeof BibleIndexRoute
+  '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/prayers': typeof PrayersRoute
+  '/quotes': typeof QuotesRoute
+  '/search': typeof SearchRoute
+  '/bible/': typeof BibleIndexRoute
+  '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/prayers'
+    | '/quotes'
+    | '/search'
+    | '/bible/'
+    | '/bible/$book/$chapter'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/prayers'
+    | '/quotes'
+    | '/search'
+    | '/bible'
+    | '/bible/$book/$chapter'
+  id:
+    | '__root__'
+    | '/'
+    | '/prayers'
+    | '/quotes'
+    | '/search'
+    | '/bible/'
+    | '/bible/$book/$chapter'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PrayersRoute: typeof PrayersRoute
+  QuotesRoute: typeof QuotesRoute
+  SearchRoute: typeof SearchRoute
+  BibleIndexRoute: typeof BibleIndexRoute
+  BibleBookChapterRoute: typeof BibleBookChapterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/prayers': {
+      id: '/prayers'
+      path: '/prayers'
+      fullPath: '/prayers'
+      preLoaderRoute: typeof PrayersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quotes': {
+      id: '/quotes'
+      path: '/quotes'
+      fullPath: '/quotes'
+      preLoaderRoute: typeof QuotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bible/': {
+      id: '/bible/'
+      path: '/bible'
+      fullPath: '/bible/'
+      preLoaderRoute: typeof BibleIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bible/$book/$chapter': {
+      id: '/bible/$book/$chapter'
+      path: '/bible/$book/$chapter'
+      fullPath: '/bible/$book/$chapter'
+      preLoaderRoute: typeof BibleBookChapterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PrayersRoute: PrayersRoute,
+  QuotesRoute: QuotesRoute,
+  SearchRoute: SearchRoute,
+  BibleIndexRoute: BibleIndexRoute,
+  BibleBookChapterRoute: BibleBookChapterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

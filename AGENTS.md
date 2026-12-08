@@ -1,3 +1,11 @@
+# My Faith
+
+- Bible text is static JSON in `public/bible/<book-id>.json` (chapters → verses), fetched by the browser through `bookQuery` in `src/lib/bible.ts`; never import it into code. Why: 4 MB of text must stay out of the server bundle.
+- Scripture references in data files are plain strings ("John 3:16-17") read by `parseRef`; book names must match `src/data/bible-books.ts`. Why: one format, checked by tests.
+- Date rules (daily verse, Easter, the story of Jesus for a date) live in `src/lib/daily.ts` and use the reader's local date, so date-dependent content renders in the browser, not on the server. Why: the server does not know the reader's day.
+- Installable app is manifest-only (`public/manifest.webmanifest`); no service worker. Why: offline was not requested and workers break previews.
+- Colors and fonts come from tokens in `src/styles.css` (parchment, oxblood, gold; Cormorant Garamond and EB Garamond). Why: one printed-Bible look.
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
