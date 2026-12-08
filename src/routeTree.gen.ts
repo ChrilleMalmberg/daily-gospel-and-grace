@@ -14,6 +14,8 @@ import { Route as PrayersRouteImport } from './routes/prayers'
 import { Route as QuotesRouteImport } from './routes/quotes'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as BibleIndexRouteImport } from './routes/bible.index'
+import { Route as EnochIndexRouteImport } from './routes/enoch.index'
+import { Route as EnochChapterRouteImport } from './routes/enoch.$chapter'
 import { Route as BibleBookChapterRouteImport } from './routes/bible.$book.$chapter'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +43,16 @@ const BibleIndexRoute = BibleIndexRouteImport.update({
   path: '/bible/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnochIndexRoute = EnochIndexRouteImport.update({
+  id: '/enoch/',
+  path: '/enoch/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnochChapterRoute = EnochChapterRouteImport.update({
+  id: '/enoch/$chapter',
+  path: '/enoch/$chapter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BibleBookChapterRoute = BibleBookChapterRouteImport.update({
   id: '/bible/$book/$chapter',
   path: '/bible/$book/$chapter',
@@ -52,7 +64,9 @@ export interface FileRoutesByFullPath {
   '/prayers': typeof PrayersRoute
   '/quotes': typeof QuotesRoute
   '/search': typeof SearchRoute
+  '/enoch/$chapter': typeof EnochChapterRoute
   '/bible/': typeof BibleIndexRoute
+  '/enoch/': typeof EnochIndexRoute
   '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRoutesByTo {
@@ -60,7 +74,9 @@ export interface FileRoutesByTo {
   '/prayers': typeof PrayersRoute
   '/quotes': typeof QuotesRoute
   '/search': typeof SearchRoute
+  '/enoch/$chapter': typeof EnochChapterRoute
   '/bible': typeof BibleIndexRoute
+  '/enoch': typeof EnochIndexRoute
   '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRoutesById {
@@ -69,7 +85,9 @@ export interface FileRoutesById {
   '/prayers': typeof PrayersRoute
   '/quotes': typeof QuotesRoute
   '/search': typeof SearchRoute
+  '/enoch/$chapter': typeof EnochChapterRoute
   '/bible/': typeof BibleIndexRoute
+  '/enoch/': typeof EnochIndexRoute
   '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRouteTypes {
@@ -79,7 +97,9 @@ export interface FileRouteTypes {
     | '/prayers'
     | '/quotes'
     | '/search'
+    | '/enoch/$chapter'
     | '/bible/'
+    | '/enoch/'
     | '/bible/$book/$chapter'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -87,7 +107,9 @@ export interface FileRouteTypes {
     | '/prayers'
     | '/quotes'
     | '/search'
+    | '/enoch/$chapter'
     | '/bible'
+    | '/enoch'
     | '/bible/$book/$chapter'
   id:
     | '__root__'
@@ -95,7 +117,9 @@ export interface FileRouteTypes {
     | '/prayers'
     | '/quotes'
     | '/search'
+    | '/enoch/$chapter'
     | '/bible/'
+    | '/enoch/'
     | '/bible/$book/$chapter'
   fileRoutesById: FileRoutesById
 }
@@ -104,7 +128,9 @@ export interface RootRouteChildren {
   PrayersRoute: typeof PrayersRoute
   QuotesRoute: typeof QuotesRoute
   SearchRoute: typeof SearchRoute
+  EnochChapterRoute: typeof EnochChapterRoute
   BibleIndexRoute: typeof BibleIndexRoute
+  EnochIndexRoute: typeof EnochIndexRoute
   BibleBookChapterRoute: typeof BibleBookChapterRoute
 }
 
@@ -145,6 +171,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BibleIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/enoch/': {
+      id: '/enoch/'
+      path: '/enoch'
+      fullPath: '/enoch/'
+      preLoaderRoute: typeof EnochIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enoch/$chapter': {
+      id: '/enoch/$chapter'
+      path: '/enoch/$chapter'
+      fullPath: '/enoch/$chapter'
+      preLoaderRoute: typeof EnochChapterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/bible/$book/$chapter': {
       id: '/bible/$book/$chapter'
       path: '/bible/$book/$chapter'
@@ -160,7 +200,9 @@ const rootRouteChildren: RootRouteChildren = {
   PrayersRoute: PrayersRoute,
   QuotesRoute: QuotesRoute,
   SearchRoute: SearchRoute,
+  EnochChapterRoute: EnochChapterRoute,
   BibleIndexRoute: BibleIndexRoute,
+  EnochIndexRoute: EnochIndexRoute,
   BibleBookChapterRoute: BibleBookChapterRoute,
 }
 export const routeTree = rootRouteImport

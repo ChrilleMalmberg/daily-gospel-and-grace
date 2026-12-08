@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BookOpen, HandHeart, Quote, Search, Sun } from "lucide-react";
+import { BookOpen, HandHeart, Quote, ScrollText, Search, Sun } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { InstallButton } from "@/components/InstallButton";
@@ -7,6 +7,7 @@ import { InstallButton } from "@/components/InstallButton";
 const NAV = [
   { to: "/", label: "Today", icon: Sun, exact: true },
   { to: "/bible", label: "Bible", icon: BookOpen, exact: false },
+  { to: "/enoch", label: "Enoch", icon: ScrollText, exact: false },
   { to: "/search", label: "Search", icon: Search, exact: false },
   { to: "/prayers", label: "Prayers", icon: HandHeart, exact: false },
   { to: "/quotes", label: "Quotes", icon: Quote, exact: false },
@@ -74,7 +75,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-sidebar-border bg-sidebar text-sidebar-foreground md:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-sidebar-border bg-sidebar text-sidebar-foreground md:hidden"
       >
         {NAV.map(({ to, label, icon: Icon, exact }) => (
           <Link

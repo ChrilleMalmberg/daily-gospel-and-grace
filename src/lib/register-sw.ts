@@ -5,7 +5,7 @@ const PREVIEW_DOMAINS = [".lovable.app", ".gpt-eng.com", ".gptengineer.run"];
 const PREVIEW_LABEL = /^(?:id-preview|preview)(?:-[a-z0-9]+)?--.+$/;
 const DEV_PROJECT_LABEL = /^project--.+-dev$/;
 // Pages kept ready so the app opens offline even on a section not visited yet.
-const SHELL_PAGES = ["/", "/bible", "/search", "/prayers", "/quotes"];
+const SHELL_PAGES = ["/", "/bible", "/enoch", "/search", "/prayers", "/quotes"];
 
 function isRefusedHost(hostname: string): boolean {
   const label = hostname.split(".")[0] ?? "";
