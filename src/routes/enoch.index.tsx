@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 
 import { PageHeading } from "@/components/AppShell";
+import { Button } from "@/components/ui/button";
 import { ENOCH_SECTIONS } from "@/lib/enoch";
 
 export const Route = createFileRoute("/enoch/")({
@@ -46,6 +48,15 @@ function EnochIndex() {
         </Link>
         .
       </p>
+
+      <section className="mb-12 border-y border-border py-6">
+        <p className="label-caps text-primary">Other writings</p>
+        <h2 className="mt-2 text-3xl">The Gospel of Thomas</h2>
+        <p className="mt-2 text-base text-muted-foreground">Mark M. Mattison’s public-domain translation · 114 sayings. Separate from the King James Bible.</p>
+        <Button asChild variant="link" className="mt-3 px-0">
+          <Link to="/enoch/thomas">Read Thomas <ArrowRight aria-hidden="true" /></Link>
+        </Button>
+      </section>
 
       {ENOCH_SECTIONS.map((section) => (
         <section key={section.numeral} className="mb-12">
