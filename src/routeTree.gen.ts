@@ -16,6 +16,8 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as BibleIndexRouteImport } from './routes/bible.index'
 import { Route as EnochIndexRouteImport } from './routes/enoch.index'
 import { Route as EnochChapterRouteImport } from './routes/enoch.$chapter'
+import { Route as WwjdIndexRouteImport } from './routes/wwjd.index'
+import { Route as WwjdQuestionRouteImport } from './routes/wwjd.$question'
 import { Route as BibleBookChapterRouteImport } from './routes/bible.$book.$chapter'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +55,16 @@ const EnochChapterRoute = EnochChapterRouteImport.update({
   path: '/enoch/$chapter',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WwjdIndexRoute = WwjdIndexRouteImport.update({
+  id: '/wwjd/',
+  path: '/wwjd/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WwjdQuestionRoute = WwjdQuestionRouteImport.update({
+  id: '/wwjd/$question',
+  path: '/wwjd/$question',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BibleBookChapterRoute = BibleBookChapterRouteImport.update({
   id: '/bible/$book/$chapter',
   path: '/bible/$book/$chapter',
@@ -65,8 +77,10 @@ export interface FileRoutesByFullPath {
   '/quotes': typeof QuotesRoute
   '/search': typeof SearchRoute
   '/enoch/$chapter': typeof EnochChapterRoute
+  '/wwjd/$question': typeof WwjdQuestionRoute
   '/bible/': typeof BibleIndexRoute
   '/enoch/': typeof EnochIndexRoute
+  '/wwjd/': typeof WwjdIndexRoute
   '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRoutesByTo {
@@ -75,8 +89,10 @@ export interface FileRoutesByTo {
   '/quotes': typeof QuotesRoute
   '/search': typeof SearchRoute
   '/enoch/$chapter': typeof EnochChapterRoute
+  '/wwjd/$question': typeof WwjdQuestionRoute
   '/bible': typeof BibleIndexRoute
   '/enoch': typeof EnochIndexRoute
+  '/wwjd': typeof WwjdIndexRoute
   '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRoutesById {
@@ -86,8 +102,10 @@ export interface FileRoutesById {
   '/quotes': typeof QuotesRoute
   '/search': typeof SearchRoute
   '/enoch/$chapter': typeof EnochChapterRoute
+  '/wwjd/$question': typeof WwjdQuestionRoute
   '/bible/': typeof BibleIndexRoute
   '/enoch/': typeof EnochIndexRoute
+  '/wwjd/': typeof WwjdIndexRoute
   '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRouteTypes {
@@ -98,8 +116,10 @@ export interface FileRouteTypes {
     | '/quotes'
     | '/search'
     | '/enoch/$chapter'
+    | '/wwjd/$question'
     | '/bible/'
     | '/enoch/'
+    | '/wwjd/'
     | '/bible/$book/$chapter'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -108,8 +128,10 @@ export interface FileRouteTypes {
     | '/quotes'
     | '/search'
     | '/enoch/$chapter'
+    | '/wwjd/$question'
     | '/bible'
     | '/enoch'
+    | '/wwjd'
     | '/bible/$book/$chapter'
   id:
     | '__root__'
@@ -118,8 +140,10 @@ export interface FileRouteTypes {
     | '/quotes'
     | '/search'
     | '/enoch/$chapter'
+    | '/wwjd/$question'
     | '/bible/'
     | '/enoch/'
+    | '/wwjd/'
     | '/bible/$book/$chapter'
   fileRoutesById: FileRoutesById
 }
@@ -129,8 +153,10 @@ export interface RootRouteChildren {
   QuotesRoute: typeof QuotesRoute
   SearchRoute: typeof SearchRoute
   EnochChapterRoute: typeof EnochChapterRoute
+  WwjdQuestionRoute: typeof WwjdQuestionRoute
   BibleIndexRoute: typeof BibleIndexRoute
   EnochIndexRoute: typeof EnochIndexRoute
+  WwjdIndexRoute: typeof WwjdIndexRoute
   BibleBookChapterRoute: typeof BibleBookChapterRoute
 }
 
@@ -185,6 +211,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnochChapterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wwjd/': {
+      id: '/wwjd/'
+      path: '/wwjd'
+      fullPath: '/wwjd/'
+      preLoaderRoute: typeof WwjdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wwjd/$question': {
+      id: '/wwjd/$question'
+      path: '/wwjd/$question'
+      fullPath: '/wwjd/$question'
+      preLoaderRoute: typeof WwjdQuestionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/bible/$book/$chapter': {
       id: '/bible/$book/$chapter'
       path: '/bible/$book/$chapter'
@@ -201,8 +241,10 @@ const rootRouteChildren: RootRouteChildren = {
   QuotesRoute: QuotesRoute,
   SearchRoute: SearchRoute,
   EnochChapterRoute: EnochChapterRoute,
+  WwjdQuestionRoute: WwjdQuestionRoute,
   BibleIndexRoute: BibleIndexRoute,
   EnochIndexRoute: EnochIndexRoute,
+  WwjdIndexRoute: WwjdIndexRoute,
   BibleBookChapterRoute: BibleBookChapterRoute,
 }
 export const routeTree = rootRouteImport

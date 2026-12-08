@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BookOpen, HandHeart, Quote, ScrollText, Search, Sun } from "lucide-react";
+import { BookOpen, CircleHelp, HandHeart, Quote, ScrollText, Search, Sun } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { InstallButton } from "@/components/InstallButton";
@@ -7,6 +7,7 @@ import { InstallButton } from "@/components/InstallButton";
 const NAV = [
   { to: "/", label: "Today", icon: Sun, exact: true },
   { to: "/bible", label: "Bible", icon: BookOpen, exact: false },
+  { to: "/wwjd", label: "WWJD", icon: CircleHelp, exact: false },
   { to: "/enoch", label: "Enoch", icon: ScrollText, exact: false },
   { to: "/search", label: "Search", icon: Search, exact: false },
   { to: "/prayers", label: "Prayers", icon: HandHeart, exact: false },
@@ -75,14 +76,14 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-sidebar-border bg-sidebar text-sidebar-foreground md:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-7 border-t border-sidebar-border bg-sidebar text-sidebar-foreground md:hidden"
       >
         {NAV.map(({ to, label, icon: Icon, exact }) => (
           <Link
             key={to}
             to={to}
             activeOptions={{ exact, includeSearch: false }}
-            className="flex flex-col items-center gap-1 px-1 py-3 text-xs text-sidebar-foreground/70"
+            className="flex flex-col items-center gap-1 px-0.5 py-3 text-[0.6875rem] text-sidebar-foreground/70"
             activeProps={{ className: "text-sidebar-primary", "aria-current": "page" }}
           >
             <Icon className="size-5" aria-hidden="true" />
