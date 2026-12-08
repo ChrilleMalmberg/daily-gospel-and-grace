@@ -103,4 +103,4 @@ Inspired by [AndBible](https://github.com/AndBible/and-bible) and [Xiphos](https
 
 ## Rights and attribution
 
-The repository is public, but no open-source license has been selected for the application code yet: you may read it, and all other rights stay with the owner until a license is added. Public visibility does not change third-party content terms. See [content sources and rights notes](docs/content-sources.md) before redistributing texts or translations.
+The application code is free software under the [GNU General Public License, version 3](LICENSE) or (at your option) any later version: you may use, change and share it, and versions you distribute must stay open under the same license. It comes with no warranty. The license covers the code; the texts, prayers and quotations keep their own terms. See [content sources and rights notes](docs/content-sources.md) before redistributing texts or translations.

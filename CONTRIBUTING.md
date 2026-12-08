@@ -1,6 +1,6 @@
 # Working on My Faith
 
-This repository is public, and the project is maintained by its owner. This guide explains how to work on it; it does not by itself grant a license to redistribute the app.
+This repository is public, and the project is maintained by its owner. This guide explains how to work on it. The code is licensed under the [GNU GPL, version 3 or later](LICENSE); contributions are accepted under the same license.
 
 ## Before changing code
 

@@ -33,4 +33,4 @@ WWJD answers are devotional interpretations based on cited Gospel passages. They
 
 ## Application code and dependencies
 
-No application-code license has been chosen. Do not add an open-source license without the owner’s decision. Dependencies retain their respective licenses; consult their packages when distributing the application. Inspiration from AndBible and Xiphos does not imply affiliation or inheritance of either project’s license.
+The owner chose the GNU General Public License, version 3 or later, for the application code (see `LICENSE`). It does not relicense the texts above, which keep their own terms. Do not change the license without the owner’s decision. Dependencies retain their respective licenses; consult their packages when distributing the application. Inspiration from AndBible and Xiphos does not imply affiliation or inheritance of either project’s license.

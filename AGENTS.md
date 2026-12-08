@@ -11,6 +11,7 @@
 - Offline reading uses `vite-plugin-pwa` (`generateSW`, config in `vite.config.ts`) and is registered only by `src/lib/register-sw.ts`, which refuses dev, iframes and Lovable preview hosts; the Bible JSON is precached. Never hand-write a worker or register elsewhere. Why: workers in previews serve stale pages.
 - Colors and fonts come from tokens in `src/styles.css` (parchment, oxblood, gold; Cormorant Garamond and EB Garamond). Why: one printed-Bible look.
 - Android uses Capacitor with native source in `android/` and `scripts/android.mjs`; its build sets `CAPACITOR_BUILD=true` to prerender only `/`, syncs `dist/client`, and runs the debug Gradle build. Native offline reading comes from bundled assets, never a service worker. Why: the APK works without the website while normal web builds keep their Worker deployment and PWA behavior.
+- Application code is licensed GPL-3.0-or-later (`LICENSE`, owner’s choice); the reading texts keep their own terms per `docs/content-sources.md`. Why: redistributed versions must stay open, and new dependencies must be GPL-compatible.
 
 <!-- LOVABLE:BEGIN -->
 
