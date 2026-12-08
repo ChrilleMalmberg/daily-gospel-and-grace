@@ -23,7 +23,7 @@ export const WWJD_CATEGORIES: WwjdCategory[] = [
   { id: "faith", name: "Spiritual Growth & Faith" },
 ];
 
-// A fixed set of 50 answers, each drawn only from Matthew, Mark, Luke and John (KJV).
+// A fixed set of answers, each drawn only from Matthew, Mark, Luke and John (KJV).
 export const WWJD: WwjdEntry[] = [
   {
     id: "anxiety-and-depression",
@@ -261,6 +261,30 @@ export const WWJD: WwjdEntry[] = [
       "So talk to your sister privately rather than lecturing her friends. If she is being drawn into something harmful, telling a parent is love, not betrayal: the good shepherd goes after the one sheep that is straying.",
     ],
     refs: ["Mark 2:16-17", "Matthew 18:15", "Matthew 18:12-14", "Matthew 7:1-2"],
+  },
+  {
+    id: "what-jesus-said-about-being-gay",
+    category: "relationships",
+    question: "What did Jesus say about being Gay?",
+    summary:
+      "In the four Gospels Jesus says nothing directly about being gay. What he does say about marriage, and how he treated people, is what Christians draw on, and they do not all reach the same conclusion.",
+    body: [
+      "No saying of Jesus on the subject is recorded in Matthew, Mark, Luke or John. When he was asked about marriage he went back to creation: God made them male and female, and the two become one flesh. In the same conversation he said that not everyone is made for marriage. Many Christians, including the historic Lutheran teaching, conclude from this and from other parts of the Bible that marriage is between a man and a woman. Others believe the Gospels leave room to bless faithful same-sex relationships. It is honest to say that churches disagree.",
+      "What is not in doubt is how he treated people. He ate with those the religious kept at a distance and was criticised for it. He gave the two great commandments, love of God and love of neighbour, as the measure of everything, and he warned against judging others. Nothing he said permits contempt or cruelty toward gay people.",
+    ],
+    refs: ["Mark 10:6-9", "Matthew 19:10-12", "Luke 15:1-2", "Matthew 22:37-40", "Matthew 7:1-2"],
+  },
+  {
+    id: "does-jesus-accept-me-as-gay",
+    category: "relationships",
+    question: "Does Jesus accept me as gay?",
+    summary:
+      "Yes, Jesus receives you. He says that whoever comes to him he will in no wise cast out, and he puts no condition of that kind on coming.",
+    body: [
+      "God so loved the world that he gave his Son, and that includes you, as you are, today. Jesus says he came to seek and to save, not to condemn, and his invitation is to all who labour and are heavy laden. You do not have to become someone else before you may pray, read the Gospels, or belong among his people.",
+      "He also calls everyone who comes to follow him: to take up the cross daily and let him shape the whole of life, relationships included. That call is the same for every disciple. What it means for a gay Christian is where churches differ, some holding that marriage is for a man and a woman, others blessing faithful same-sex partnerships. Work that out with him in prayer, with Scripture and with a pastor you trust. His welcome is not in question while you do.",
+    ],
+    refs: ["John 6:37", "John 3:16-17", "Matthew 11:28-30", "Luke 19:10", "Luke 9:23"],
   },
 
   {

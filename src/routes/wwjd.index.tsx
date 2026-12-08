@@ -11,16 +11,16 @@ export const Route = createFileRoute("/wwjd/")({
   },
   head: () => ({
     meta: [
-      { title: "What Would Jesus Do? 50 questions answered from the Gospels — My Faith" },
+      { title: "What Would Jesus Do? Questions answered from the Gospels — My Faith" },
       {
         name: "description",
         content:
-          "What would Jesus do about anxiety, family, money, work, bullying, forgiveness and today's hard questions? Fifty answers drawn from the four Gospels, each with its passages.",
+          "What would Jesus do about anxiety, family, money, work, bullying, forgiveness and today's hard questions? Answers drawn from the four Gospels, each with its passages.",
       },
       { property: "og:title", content: "What Would Jesus Do? — My Faith" },
       {
         property: "og:description",
-        content: "Fifty questions about life today, answered from the four Gospels.",
+        content: "Questions about life today, answered from the four Gospels.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -44,7 +44,7 @@ function WwjdIndex() {
       <PageHeading
         eyebrow="WWJD"
         title="What Would Jesus Do?"
-        lede="Fifty questions about life today, each answered from what Jesus said and did in Matthew, Mark, Luke and John, with the passages set beside the answer."
+        lede="Questions about life today, each answered from what Jesus said and did in Matthew, Mark, Luke and John, with the passages set beside the answer."
       />
 
       <form role="search" onSubmit={(e) => e.preventDefault()} className="mb-10">

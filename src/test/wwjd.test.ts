@@ -6,12 +6,13 @@ import { parseRef } from "@/lib/bible";
 const GOSPELS = ["Matthew", "Mark", "Luke", "John"];
 
 describe("What Would Jesus Do answers", () => {
-  it("covers the 50 questions, ten in each of the five groups", () => {
-    expect(WWJD).toHaveLength(50);
-    expect(new Set(WWJD.map((e) => e.id)).size).toBe(50);
+  it("covers the 52 questions in five groups, with twelve under relationships", () => {
+    expect(WWJD).toHaveLength(52);
+    expect(new Set(WWJD.map((e) => e.id)).size).toBe(52);
     expect(WWJD_CATEGORIES).toHaveLength(5);
     for (const category of WWJD_CATEGORIES) {
-      expect(WWJD.filter((e) => e.category === category.id)).toHaveLength(10);
+      const expected = category.id === "relationships" ? 12 : 10;
+      expect(WWJD.filter((e) => e.category === category.id)).toHaveLength(expected);
     }
   });
 
