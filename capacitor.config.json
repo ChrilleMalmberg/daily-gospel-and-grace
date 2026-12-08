@@ -1,0 +1,11 @@
+{
+  "appId": "com.myfaith.bible",
+  "appName": "My Faith",
+  "webDir": "dist/client",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

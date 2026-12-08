@@ -26,4 +26,8 @@ describe("offline worker registration", () => {
       shouldRegisterServiceWorker("daily-gospel-and-grace.lovable.app", "?sw=off", false, true),
     ).toBe(false);
   });
+
+  it("uses bundled content instead of a worker in the Android app", () => {
+    expect(shouldRegisterServiceWorker("localhost", "", false, true, true)).toBe(false);
+  });
 });

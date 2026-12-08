@@ -1,11 +1,22 @@
+import { Capacitor } from "@capacitor/core";
+
 // The only place the offline worker is registered. It never runs in development,
-// inside an iframe, or on Lovable preview addresses, where a worker would serve stale pages.
+// inside an iframe, in the native app, or on Lovable preview addresses.
 const SW_URL = "/sw.js";
 const PREVIEW_DOMAINS = [".lovable.app", ".gpt-eng.com", ".gptengineer.run"];
 const PREVIEW_LABEL = /^(?:id-preview|preview)(?:-[a-z0-9]+)?--.+$/;
 const DEV_PROJECT_LABEL = /^project--.+-dev$/;
 // Pages kept ready so the app opens offline even on a section not visited yet.
-const SHELL_PAGES = ["/", "/bible", "/wwjd", "/enoch", "/enoch/thomas", "/search", "/prayers", "/quotes"];
+const SHELL_PAGES = [
+  "/",
+  "/bible",
+  "/wwjd",
+  "/enoch",
+  "/enoch/thomas",
+  "/search",
+  "/prayers",
+  "/quotes",
+];
 
 function isRefusedHost(hostname: string): boolean {
   const label = hostname.split(".")[0] ?? "";
@@ -27,8 +38,9 @@ export function shouldRegisterServiceWorker(
   search: string,
   inIframe: boolean,
   isProd: boolean,
+  isNative = false,
 ): boolean {
-  if (!isProd || inIframe) return false;
+  if (!isProd || inIframe || isNative) return false;
   if (new URLSearchParams(search).get("sw") === "off") return false;
   return !isRefusedHost(hostname.toLowerCase());
 }
@@ -58,6 +70,7 @@ export async function registerServiceWorker(): Promise<void> {
     window.location.search,
     inIframe,
     import.meta.env.PROD,
+    Capacitor.isNativePlatform(),
   );
   if (!allowed) {
     await unregisterAppWorkers().catch(() => undefined);

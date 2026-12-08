@@ -27,21 +27,34 @@ bun run dev
 
 Open the local address printed by Vite. The current reading features use static content and do not require database credentials or private API keys.
 
-| Command | Purpose |
-| --- | --- |
-| `bun run dev` | Start the development server |
-| `bun run test --maxWorkers=2` | Run the automated tests |
-| `bun run test:watch` | Watch tests while developing |
-| `bun run lint` | Check code with ESLint |
-| `bun run format` | Format the project with Prettier |
-| `bun run build` | Create a production build |
-| `bun run preview` | Preview the production build locally |
+| Command                       | Purpose                              |
+| ----------------------------- | ------------------------------------ |
+| `bun run dev`                 | Start the development server         |
+| `bun run test --maxWorkers=2` | Run the automated tests              |
+| `bun run test:watch`          | Watch tests while developing         |
+| `bun run lint`                | Check code with ESLint               |
+| `bun run format`              | Format the project with Prettier     |
+| `bun run build`               | Create a production build            |
+| `bun run preview`             | Preview the production build locally |
 
 Commit `bun.lock` with dependency changes. Build commands above are for local development; Lovable handles its own preview builds.
+
+## Android app
+
+The Android version bundles the complete app and reading texts for offline use; it does not require the published website after installation. To build it yourself, install Node.js 22 or newer, JDK 21 and Android SDK 36, and set `ANDROID_HOME` or `ANDROID_SDK_ROOT`. Android Studio can install the SDK and open the native project.
+
+```sh
+bun install --frozen-lockfile
+bun run android:build
+```
+
+The installable test package is created at `android/app/build/outputs/apk/debug/app-debug.apk`. Use `bun run android:sync` after changing app content without rebuilding the APK, or `bunx cap open android` to work in Android Studio. The debug APK is signed only for testing; Play Store distribution requires your private release signing key and a signed AAB.
 
 ## Repository layout
 
 ```text
+.github/workflows/    GitHub Actions test and build checks
+android/              Capacitor native Android project and resources
 docs/                 Architecture and content provenance
 public/
   bible/              KJV text, one JSON file per book
@@ -56,7 +69,9 @@ src/
   routes/             TanStack pages and page metadata
   test/               Automated tests
   styles.css          Theme tokens and typography
+scripts/              Repeatable Android build automation
 AGENTS.md             Project rules for coding assistants
+capacitor.config.json Android app identity and bundled asset settings
 CONTRIBUTING.md       Development and review guidance
 roadmap.md            Remaining work and blockers
 vite.config.ts        App and generated PWA configuration
@@ -68,7 +83,7 @@ See [architecture](docs/architecture.md), [content sources](docs/content-sources
 
 Open the published app online once, allow caching to finish, then install it using the browser’s install option (for example, Edge or Chrome on Windows). Keep that installation’s browser data to retain downloaded content. External source links need an internet connection; externally hosted fonts are cached only after they have loaded.
 
-Service workers are deliberately disabled in development, embedded previews and Lovable preview hosts. Verify offline reading on the published app, not the editor preview. After app changes, publish again and open the updated app online before relying on new content offline. Android-specific development is deferred until the Windows version has been approved.
+Service workers are deliberately disabled in development, embedded previews and Lovable preview hosts. Verify offline reading on the published app, not the editor preview. After app changes, publish again and open the updated app online before relying on new content offline. The Android app instead reads its bundled copies directly and does not use a service worker.
 
 ## Private GitHub repository
 

@@ -7,14 +7,25 @@
 // the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { env } from "node:process";
+
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
+
+const isAndroidBuild = env["CAPACITOR_BUILD"] === "true";
 
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Capacitor needs a static entry page; normal website builds remain server-rendered.
+    ...(isAndroidBuild
+      ? {
+          pages: [{ path: "/" }],
+          prerender: { enabled: true, autoStaticPathsDiscovery: false },
+        }
+      : {}),
   },
   plugins: [
     // Offline reading: registered only by src/lib/register-sw.ts, never in dev or previews.

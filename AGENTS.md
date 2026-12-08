@@ -10,8 +10,10 @@
 - Date rules (daily verse, Easter, the story of Jesus for a date) live in `src/lib/daily.ts` and use the reader's local date, so date-dependent content renders in the browser, not on the server. Why: the server does not know the reader's day.
 - Offline reading uses `vite-plugin-pwa` (`generateSW`, config in `vite.config.ts`) and is registered only by `src/lib/register-sw.ts`, which refuses dev, iframes and Lovable preview hosts; the Bible JSON is precached. Never hand-write a worker or register elsewhere. Why: workers in previews serve stale pages.
 - Colors and fonts come from tokens in `src/styles.css` (parchment, oxblood, gold; Cormorant Garamond and EB Garamond). Why: one printed-Bible look.
+- Android uses Capacitor with native source in `android/` and `scripts/android.mjs`; its build sets `CAPACITOR_BUILD=true` to prerender only `/`, syncs `dist/client`, and runs the debug Gradle build. Native offline reading comes from bundled assets, never a service worker. Why: the APK works without the website while normal web builds keep their Worker deployment and PWA behavior.
 
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -40,4 +42,5 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->

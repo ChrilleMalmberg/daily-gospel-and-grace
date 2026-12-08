@@ -28,6 +28,19 @@ Run relevant individual tests during development and the full suite before shari
 
 Never edit generated route files, commit secrets or include dependency directories, build output or tool caches. Retain `bun.lock` with dependency updates. Lovable manages `.gitignore`; request changes through the owner rather than editing it by hand. Update documentation when user-facing behavior or project structure changes.
 
+## Android changes
+
+Install Node.js 22 or newer, JDK 21 and Android SDK 36 in addition to Bun. Set `ANDROID_HOME` (or `ANDROID_SDK_ROOT`) to the SDK, then run:
+
+```sh
+bun run android:sync
+bun run android:build
+```
+
+The first command rebuilds and copies the offline web assets. The second also creates `android/app/build/outputs/apk/debug/app-debug.apk`. Use `bunx cap open android` to open the native project in Android Studio. Do not edit or commit the generated asset copies under `android/app/src/main/assets/public/`; change the website source and synchronize again. Commit intentional native source and resource changes.
+
+Test the Today screen, Bible reading and search in the Android app with networking disabled. Release signing keys and passwords must stay outside Git; use a signed AAB for Play Store distribution rather than the debug APK.
+
 ## Git and release workflow
 
 Use focused commits and review changes before merging. If GitHub is connected to Lovable, only its selected branch syncs to the editor. Avoid rewriting published Git history; follow the managed guidance in `AGENTS.md`.
