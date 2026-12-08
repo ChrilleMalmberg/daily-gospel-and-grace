@@ -1,6 +1,6 @@
 # Working on My Faith
 
-This is currently a private project. This guide is for the owner and authorized collaborators; it does not grant a license to redistribute the app.
+This repository is public, and the project is maintained by its owner. This guide explains how to work on it; it does not by itself grant a license to redistribute the app.
 
 ## Before changing code
 

@@ -87,13 +87,13 @@ Open the published app online once, allow caching to finish, then install it usi
 
 Service workers are deliberately disabled in development, embedded previews and Lovable preview hosts. Verify offline reading on the published app, not the editor preview. After app changes, publish again and open the updated app online before relying on new content offline. The Android app instead reads its bundled copies directly and does not use a service worker.
 
-## Private GitHub repository
+## GitHub repository
 
-In Lovable, open **Project Settings → Git**, connect GitHub, and select the account or organization that should own this project. Lovable creates a **new private repository** and syncs the project with it; it cannot attach this project to an already-existing repository. After connecting, check the repository’s visibility in GitHub.
+In Lovable, open **Project Settings → Git**, connect GitHub, and select the account or organization that should own this project. Lovable creates a new repository and syncs the project with it; it cannot attach this project to an already-existing repository. The repository starts private; the owner has since made it **public**, so its code, history and releases are visible to everyone.
 
-Git sync saves code; it does **not** publish the website. Use **Publish → Publish changes** in Lovable to update the live app. A private repository also does not make an already-published website private.
+Git sync saves code; it does **not** publish the website. Use **Publish → Publish changes** in Lovable to update the live app. Repository visibility and website visibility are independent of each other.
 
-Keep credentials out of Git. Never commit environment files containing secrets. Lovable manages `.gitignore`; inspect the files to be shared before connecting or exporting. See [Lovable’s Git sync documentation](https://docs.lovable.dev/integrations/git-sync-overview) for connection and branch guidance.
+Keep credentials out of Git: everything committed here is public. Never commit environment files containing secrets. Lovable manages `.gitignore`; inspect the files to be shared before connecting or exporting. See [Lovable’s Git sync documentation](https://docs.lovable.dev/integrations/git-sync-overview) for connection and branch guidance.
 
 ## Technology and inspirations
 
@@ -103,4 +103,4 @@ Inspired by [AndBible](https://github.com/AndBible/and-bible) and [Xiphos](https
 
 ## Rights and attribution
 
-No open-source license has been selected for the application code. Keeping the repository private does not grant redistribution rights or change third-party content terms. See [content sources and rights notes](docs/content-sources.md) before redistributing texts or translations.
+The repository is public, but no open-source license has been selected for the application code yet: you may read it, and all other rights stay with the owner until a license is added. Public visibility does not change third-party content terms. See [content sources and rights notes](docs/content-sources.md) before redistributing texts or translations.
