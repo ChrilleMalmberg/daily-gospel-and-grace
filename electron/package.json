@@ -1,0 +1,8 @@
+{
+  "name": "my-faith",
+  "productName": "My Faith",
+  "version": "1.0.0",
+  "description": "My Faith: the King James Bible, daily reading and search, offline.",
+  "license": "GPL-3.0-or-later",
+  "main": "main.cjs"
+}

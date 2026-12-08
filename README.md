@@ -39,6 +39,10 @@ Open the local address printed by Vite. The current reading features use static 
 
 Commit `bun.lock` with dependency changes. Build commands above are for local development; Lovable handles its own preview builds.
 
+## Windows app
+
+**[How to install on Windows](docs/windows-install.md)** — download the portable desktop app for Windows 10 or 11; it reads and searches offline.
+
 ## Android app
 
 **[How to install on Android](docs/android-install.md)** — download and install the test APK on Android 7.0 or newer.
