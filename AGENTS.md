@@ -1,5 +1,6 @@
 # My Faith
 
+- Keep contributor-facing setup in `README.md` and `CONTRIBUTING.md`, with architecture and content provenance under `docs/`; preserve the existing `src/` and `public/` layout. Why: repository guidance stays discoverable without changing app behavior.
 - Bible text is static JSON in `public/bible/<book-id>.json` (chapters → verses), fetched by the browser through `bookQuery` in `src/lib/bible.ts`; never import it into code. Why: 4 MB of text must stay out of the server bundle.
 - The Book of Enoch (R. H. Charles, 1917, parsed from Project Gutenberg #77935) is `public/enoch.json` (108 chapters → verses, poetry lines split by "\n"), read through `enochQuery` in `src/lib/enoch.ts` and shown only under `/enoch`; it stays out of Bible search, daily verses and `bible-books.ts`. Why: it is not part of the KJV canon.
 - Other non-canonical writings use browser-fetched static JSON; Thomas is `public/thomas.json`, read through `thomasQuery` at `/enoch/thomas` and included in offline caching, never in daily verses or WWJD sources. Why: separate writings must not change the app’s canonical Scripture sources or enlarge its server bundle.
